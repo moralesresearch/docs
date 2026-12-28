@@ -12,6 +12,7 @@ another system on the same disk. Back up anything you need first.
 
 ## Before you start
 
+- **A disk of at least 16 GB.** 32 GB or more is better.
 - **UEFI firmware.** The x86_64 ISO also starts in BIOS mode, but installing
   needs UEFI.
 - **Secure Boot off.** The install medium does not start with it on. You can
@@ -27,7 +28,8 @@ so you can check that your screen, network and sound work.
 
 ## Graphical installer
 
-Open **Install OpenSun OS**. It goes through these screens:
+Open **Install OpenSun OS** (**Install VoltOS** on 0.3.0). It goes through these
+screens:
 
 1. Welcome
 2. Disk

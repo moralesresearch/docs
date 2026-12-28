@@ -53,7 +53,13 @@ To go back:
 doas pacman -S gnome-flashback metacity
 ```
 
-pacman offers to remove OpenSun's packages.
+pacman offers to remove OpenSun's packages. If OpenSun was chosen during
+installation, also remove the setting that makes it the default session, then
+pick MATE on the login screen:
+
+```sh
+doas rm -f /etc/lightdm/lightdm.conf.d/60-voltos-desktop.conf
+```
 
 ## Terminal programs
 

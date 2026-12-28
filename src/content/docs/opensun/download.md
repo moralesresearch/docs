@@ -34,7 +34,7 @@ Releases are signed with this key. The key keeps its original name.
 VoltOS Package Signing Key 2026
 ```
 
-Import the key and compare the fingerprint it prints with the one above:
+Show the key and compare its fingerprint with the one above before you import it:
 
 ```sh
 gpg --show-keys voltos-signing-key.asc
@@ -48,12 +48,17 @@ gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS
 ```
 
-You should see `Good signature` and `OK` next to the ISO's name. If either one
-fails, delete the file and download it again.
+You should see `Good signature`, a `Primary key fingerprint` line that matches
+the fingerprint above, and `OK` next to the ISO's name. A warning that the key
+is not certified is expected. If the signature, fingerprint or checksum is wrong,
+delete the files and download them again.
+
+On macOS, use `shasum -a 256 --check --ignore-missing SHA256SUMS` for the
+checksum.
 
 ## Write it to a USB stick
 
-Any image writer works. On Linux or macOS you can use `dd`.
+Any image writer works. On Linux or macOS you can also use `dd`.
 
 :::danger
 `dd` overwrites the whole target without asking. Check the device name twice
@@ -63,6 +68,10 @@ Any image writer works. On Linux or macOS you can use `dd`.
 ```sh
 # Linux: replace /dev/sdX with your USB stick
 sudo dd if=voltos-<date>-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+
+# macOS: replace N with your USB stick's disk number
+diskutil unmountDisk /dev/diskN
+sudo dd if=voltos-<date>-x86_64.iso of=/dev/rdiskN bs=4m
 ```
 
 ## Try it in a virtual machine
@@ -74,8 +83,9 @@ On a Mac, the source repository has a script that opens QEMU with sound
 (`brew install qemu` first):
 
 ```sh
-tools/mac-qemu.sh <file>.iso disk.qcow2   # start the ISO, install to disk.qcow2
-tools/mac-qemu.sh disk.qcow2              # start the installed system
+# ARM. Keep "aarch64" in the disk's name: the script picks the processor from it.
+tools/mac-qemu.sh <file>-aarch64.iso opensun-aarch64.qcow2   # start the ISO, install
+tools/mac-qemu.sh opensun-aarch64.qcow2                      # start the installed system
 ```
 
 On Apple silicon, use the ARM ISO. The x86_64 ISO is emulated there and is slow.

@@ -13,10 +13,12 @@ data you cannot afford to lose.
 ## HFS+ root variant
 
 A separate ISO flavor installs the system on an HFS+ root file system in place
-of ZFS. It is not published as a download. Build it from source:
+of ZFS. It is x86_64 only and is not published as a download. Build it from
+source on Arch Linux (read the warning on [Build from source](/opensun/building/)
+first):
 
 ```sh
-VOLTOS_FLAVOR=hfsplus tools/build-iso.sh
+sudo make iso-hfsplus
 ```
 
 It journals metadata but not file contents, has no boot environments or
@@ -32,7 +34,7 @@ Linux. OpenSun OS only prepares the machine for it. **It has not been booted on
 OpenSun OS yet.**
 
 It needs an AArch64 installed system on ZFS, a processor with pointer
-authentication, and enough memory to reserve about 8 GiB for it.
+authentication, and 16 GB of RAM, about half of which is set aside for it.
 
 ```sh
 doas pacman -S voltos-xnulinux

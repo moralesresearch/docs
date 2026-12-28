@@ -27,14 +27,6 @@ own packages, which come from the signed `[voltos]` repository. Restart after a
 kernel or ZFS update. You do not need to reinstall between releases if you are
 on 0.2.0 or later. Reinstall a 0.1 system.
 
-:::note[Systems installed before November 13, 2026 (x86_64)]
-If pacman says `no servers configured for repository`, add a mirror once:
-
-```sh
-echo 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch' | doas tee -a /etc/pacman.d/mirrorlist
-```
-:::
-
 ## When pacman refuses a new kernel
 
 You may see `breaks dependency 'linux-lts<...' required by zfs-dkms`. This is a
@@ -49,7 +41,9 @@ doas pacman -Syu --ignore linux-lts,linux-lts-headers
 ## Snapshots
 
 Before every pacman transaction, the system takes a snapshot of the running boot
-environment. The newest ten are kept, named `pacman-<date>-<time>`.
+environment. The newest ten are kept, named `pacman-<date>-<time>`. Look for the
+`voltos: snapshot` line in pacman's output: if the snapshot fails, pacman warns
+and carries on.
 
 ```sh
 zfs list -t snapshot zroot/ROOT/voltos
@@ -63,8 +57,17 @@ A snapshot covers the system, not your home folders, which live in
 1. Restart. At the ZFSBootMenu countdown, press **Esc**.
 2. Select the boot environment and press **Ctrl+S** to list its snapshots.
 3. Select the snapshot from before the update and press **Enter**. This makes a
-   new boot environment from it and leaves the current one as it is.
-4. Start the new boot environment.
+   full copy of it as a new boot environment and leaves the current one as it
+   is. If the disk is short of space, press **Ctrl+X** (clone and promote)
+   instead.
+4. On the main screen, select the new boot environment and press **Ctrl+D** to
+   make it the default. Without this, the next restart starts the broken system
+   again.
+5. Press **Enter** to start it.
+
+If the snapshot is older than the day you turned
+[Secure Boot](/opensun/secure-boot/) on, turn Secure Boot off in the firmware
+first.
 
 The menu shows its other keys on screen. Be careful with **Ctrl+R** (roll back):
 it destroys everything newer than the snapshot you choose. See the

@@ -24,7 +24,7 @@ Nothing is started for you. Enable only what you need.
 | Web (Apache) | `doas systemctl enable --now httpd` |
 | PostgreSQL | `doas -u postgres initdb -D /var/lib/postgres/data`, then `doas systemctl enable --now postgresql` |
 | Mail (Dovecot) | Configure `/etc/dovecot`, then `doas systemctl enable --now dovecot` |
-| Spam and virus filtering | `doas systemctl enable --now spamassassin clamav-daemon` |
+| Spam and virus filtering | `doas freshclam` (downloads the virus database), then `doas systemctl enable --now clamav-freshclam clamav-daemon spamassassin` |
 | RADIUS | `doas systemctl enable --now freeradius` |
 | Chat (XMPP) | See below |
 

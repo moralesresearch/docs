@@ -10,7 +10,6 @@ sidebar:
 | The install medium does not start, or shows a blue "MOK management" screen | Turn [Secure Boot](/opensun/secure-boot/) off |
 | Installer says it needs UEFI | Start the medium in UEFI mode, not BIOS or legacy mode |
 | The desktop or tools are missing after installing | Connect and run `doas voltos-finish-install` |
-| `no servers configured for repository` | [Add a mirror](/opensun/updates/#update) |
 | `breaks dependency 'linux-lts<...'` | [Hold the kernel back](/opensun/updates/#when-pacman-refuses-a-new-kernel) |
 | An update broke something | [Start from a snapshot](/opensun/updates/#undo-a-bad-update) |
 
@@ -27,5 +26,5 @@ sidebar:
 Open an issue at
 [github.com/abdonmorales/voltOS/issues](https://github.com/abdonmorales/voltOS/issues).
 Include the ISO's file name, your computer model, what you did and what
-happened. For installer problems, attach `/var/log/voltos-install.log`. Check it
-for anything private before you post it.
+happened. For installer problems, attach `/var/log/voltos-install.log`. Only root
+can read it, so use `doas cat`. Check it for anything private before you post it.

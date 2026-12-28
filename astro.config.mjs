@@ -1,15 +1,14 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+	vite: { plugins: [tailwindcss()] },
 	integrations: [
 		starlight({
 			title: 'Docs :: Morales Research Inc',
-			social: {
-				github: 'https://git.moralesresearch.org/web/documentation',
-			},
+			social: [{ icon: 'github', label: 'GitHub', href: 'https://git.moralesresearch.org/web/documentation' }],
 			sidebar: [
 				{
 					label: 'Welcome',
@@ -20,7 +19,7 @@ export default defineConfig({
 				},
 				{
 					label: 'OpenSun OS',
-					autogenerate: { directory: 'opensun' },
+					items: [{ autogenerate: { directory: 'opensun' } }],
 				},
 				{
 					label: 'Ferret ML',
@@ -37,6 +36,5 @@ export default defineConfig({
 			],
 			customCss: ['./src/tailwind.css'],
 		}),
-		tailwind({ applyBaseStyles: false }),
 	],
 });

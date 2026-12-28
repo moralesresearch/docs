@@ -16,7 +16,7 @@ another system on the same disk. Back up anything you need first.
 - **UEFI firmware.** The x86_64 ISO also starts in BIOS mode, but installing
   needs UEFI.
 - **Secure Boot off.** The install medium does not start with it on. You can
-  turn it on again after installing. See [Secure Boot](/opensun/secure-boot/).
+  turn it on again after installing. See [Secure Boot](../secure-boot/).
 - **An Internet connection**, if you want the OpenSun desktop or the science or
   engineering tools. They do not fit on the ISO and are downloaded during
   installation. Without a connection you get MATE and nothing else.
@@ -40,14 +40,14 @@ screens:
 7. Finish
 
 The account you create is the administrator. It uses
-[`doas`](/opensun/updates/#administrator-commands) to run commands as root.
+[`doas`](../updates/#administrator-commands) to run commands as root.
 The root account is locked.
 
 ### Choosing the desktop
 
 MATE is the default in the current code. The other choice is **OpenSun (based
 on GNOME 2.32)**, which 0.3.0 calls **GNOME 2.32**. See
-[The desktop](/opensun/desktop/).
+[The desktop](../desktop/).
 
 ## Text installer
 

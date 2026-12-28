@@ -14,7 +14,7 @@ data you cannot afford to lose.
 
 A separate ISO flavor installs the system on an HFS+ root file system in place
 of ZFS. It is x86_64 only and is not published as a download. Build it from
-source on Arch Linux (read the warning on [Build from source](/opensun/building/)
+source on Arch Linux (read the warning on [Build from source](../building/)
 first):
 
 ```sh

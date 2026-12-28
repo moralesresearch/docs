@@ -90,4 +90,4 @@ tools/mac-qemu.sh opensun-aarch64.qcow2                      # start the install
 
 On Apple silicon, use the ARM ISO. The x86_64 ISO is emulated there and is slow.
 
-Next: [install it](/opensun/install/).
+Next: [install it](../install/).

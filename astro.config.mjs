@@ -4,6 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+	// Published by GitHub Pages under /docs/.  Links inside pages are relative.
+	site: 'https://moralesresearch.github.io',
+	base: '/docs',
 	vite: { plugins: [tailwindcss()] },
 	integrations: [
 		starlight({

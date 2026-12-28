@@ -35,7 +35,7 @@ state at any time with:
 doas voltos-secureboot status
 ```
 
-If you later go back to a [snapshot](/opensun/updates/#undo-a-bad-update) from
+If you later go back to a [snapshot](../updates/#undo-a-bad-update) from
 before you turned Secure Boot on, turn Secure Boot off in the firmware first,
 then repeat these steps. That snapshot has no signing keys.
 

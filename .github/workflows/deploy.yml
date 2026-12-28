@@ -4,6 +4,9 @@ on:
     branches:
       - master  # Trigger the workflow on push to the main branch
 
+permissions:
+  contents: write  # publish the built site to the web branch
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -18,6 +21,6 @@ jobs:
     - name: Deploy
       uses: peaceiris/actions-gh-pages@v3
       with:
-        github_token: ${{ secrets.GIT_TOKEN }}
+        github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./dist
-        publish_branch: web  # Deploy to gh-pages branch
+        publish_branch: web  # Deploy to the web branch

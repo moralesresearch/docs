@@ -19,6 +19,10 @@ export default defineConfig({
 					],
 				},
 				{
+					label: 'OpenSun OS',
+					autogenerate: { directory: 'opensun' },
+				},
+				{
 					label: 'Ferret ML',
 					items: [
 						{label: 'Getting Started on Ferret ML', link: '/ferret/ferretml-gs/'},
@@ -29,10 +33,6 @@ export default defineConfig({
 					items: [
 						{label: 'Getting Started on PDF Compiler', link: '/pdfcompiler/pdfcompiler-gs/'},
 					],
-				},
-				{
-					label: 'References',
-					autogenerate: { directory: 'reference' },
 				},
 			],
 			customCss: ['./src/tailwind.css'],

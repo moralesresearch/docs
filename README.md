@@ -14,3 +14,6 @@ Pages are Markdown files in `src/content/docs/`. The sidebar is set in
 | `npm run build` | Build the site into `dist/` |
 
 A push to `master` builds the site and publishes it to the `web` branch.
+
+The site is served under `/docs/`, so link between pages with relative paths
+(`../install/`), not paths that start with `/`.

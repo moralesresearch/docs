@@ -11,9 +11,9 @@ voltOS until December 2026. It has:
 
 - **A desktop in the GNOME 2 style**, with Sun's Nimbus theme from OpenSolaris.
 - **A ZFS root file system with boot environments**, so you can
-  [roll back an update](/opensun/updates/) from the boot menu.
+  [roll back an update](updates/) from the boot menu.
 - **The OpenSolaris graphical installer**, ported to Linux, plus a text installer.
-- **Optional [science and engineering tools](/opensun/software/)**, such as
+- **Optional [science and engineering tools](software/)**, such as
   Octave, Jupyter, R, LC-3 tools and Verilog simulators.
 
 It runs on x86_64 PCs and on 64-bit ARM (AArch64) machines with UEFI. The ARM
@@ -35,10 +35,10 @@ These are planned but are not described as done on these pages:
 
 ## Where to start
 
-1. [Download and check the ISO](/opensun/download/)
-2. [Install it](/opensun/install/)
-3. [Learn the desktop](/opensun/desktop/)
-4. [Keep it updated, and roll back if needed](/opensun/updates/)
+1. [Download and check the ISO](download/)
+2. [Install it](install/)
+3. [Learn the desktop](desktop/)
+4. [Keep it updated, and roll back if needed](updates/)
 
 The source code and the issue tracker are at
 [github.com/abdonmorales/voltOS](https://github.com/abdonmorales/voltOS).

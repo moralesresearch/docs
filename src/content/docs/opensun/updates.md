@@ -66,7 +66,7 @@ A snapshot covers the system, not your home folders, which live in
 5. Press **Enter** to start it.
 
 If the snapshot is older than the day you turned
-[Secure Boot](/opensun/secure-boot/) on, turn Secure Boot off in the firmware
+[Secure Boot](../secure-boot/) on, turn Secure Boot off in the firmware
 first.
 
 The menu shows its other keys on screen. Be careful with **Ctrl+R** (roll back):

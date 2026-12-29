@@ -10,16 +10,10 @@ export default defineConfig({
 	vite: { plugins: [tailwindcss()] },
 	integrations: [
 		starlight({
-			title: 'Docs :: Morales Research Inc',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://git.moralesresearch.org/web/documentation' }],
+			title: 'Morales Research Docs',
+			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/moralesresearch/docs' }],
 			sidebar: [
-				{
-					label: 'Welcome',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Getting Started', link: '/welcome/gettingstarted/' },
-					],
-				},
+				{ label: 'All projects', link: '/welcome/gettingstarted/' },
 				{
 					label: 'OpenSun OS',
 					items: [{ autogenerate: { directory: 'opensun' } }],
@@ -27,13 +21,13 @@ export default defineConfig({
 				{
 					label: 'Ferret ML',
 					items: [
-						{label: 'Getting Started on Ferret ML', link: '/ferret/ferretml-gs/'},
+						{label: 'Getting started', link: '/ferret/ferretml-gs/'},
 					],
 				},
 				{
 					label: 'PDF Compiler',
 					items: [
-						{label: 'Getting Started on PDF Compiler', link: '/pdfcompiler/pdfcompiler-gs/'},
+						{label: 'Getting started', link: '/pdfcompiler/pdfcompiler-gs/'},
 					],
 				},
 			],

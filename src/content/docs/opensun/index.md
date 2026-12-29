@@ -9,7 +9,8 @@ sidebar:
 OpenSun OS is a desktop operating system based on Arch Linux. It was called
 voltOS until December 2026. It has:
 
-- **A desktop in the GNOME 2 style**, with Sun's Nimbus theme from OpenSolaris.
+- **OpenSun, a desktop based on GNOME 2.32**, with Sun's Nimbus theme from
+  OpenSolaris.
 - **A ZFS root file system with boot environments**, so you can
   [roll back an update](updates/) from the boot menu.
 - **The OpenSolaris graphical installer**, ported to Linux, plus a text installer.
@@ -23,15 +24,15 @@ version is newer and has had less testing.
 Version 1.0 is not released yet. The newest download is **0.3.0**, a
 pre-release that still carries the voltOS name. These pages follow the current
 development code, which is heading for 1.0, so some names and screens differ
-in 0.3.0. 1.0 is planned for early January 2027.
+in 0.3.0. In particular, 0.3.0 starts the older MATE desktop and offers
+OpenSun, as **GNOME 2.32**, as a download during installation. 1.0 is planned
+for early January 2027.
 :::
 
 ## Changes planned for 1.0
 
-These are planned but are not described as done on these pages:
-
-- The OpenSun desktop (based on GNOME 2.32) replaces MATE.
-- The `voltos-*` packages and commands are renamed to `opensun-*`.
+Not done yet: the `voltos-*` packages and commands are to be renamed to
+`opensun-*`.
 
 ## Where to start
 

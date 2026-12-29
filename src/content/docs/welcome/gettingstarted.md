@@ -1,5 +1,5 @@
 ---
-title: Getting started
+title: All projects
 description: Find the documentation for each project.
 ---
 

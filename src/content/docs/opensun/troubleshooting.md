@@ -9,8 +9,11 @@ sidebar:
 | --- | --- |
 | The install medium does not start, or shows a blue "MOK management" screen | Turn [Secure Boot](../secure-boot/) off |
 | Installer says it needs UEFI | Start the medium in UEFI mode, not BIOS or legacy mode |
-| The desktop or tools are missing after installing | Connect and run `doas voltos-finish-install` |
+| The science or engineering tools are missing after installing | Connect and run `doas voltos-finish-install` |
 | `breaks dependency 'linux-lts<...'` | [Hold the kernel back](../updates/#when-pacman-refuses-a-new-kernel) |
+| Text is very small on a high-resolution screen | [Raise the font resolution](../desktop/#known-limits) |
+| Disks cannot format NTFS | On an older installation, run `doas pacman -S ntfsprogs` |
+| Still on MATE after updating | [Move to OpenSun](../desktop/#moving-from-mate) |
 | An update broke something | [Start from a snapshot](../updates/#undo-a-bad-update) |
 
 ## Known limits

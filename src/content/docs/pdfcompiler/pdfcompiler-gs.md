@@ -1,6 +1,6 @@
 ---
-title: Getting Started with MRTI PDF Compiler
-description: Get started with PDF Compiler v3.1 to merge multiple number of PDFs into one PDF file.
+title: Getting started with MRTI PDF Compiler
+description: Get started with PDF Compiler to merge several PDFs into one PDF file.
 ---
 
 To install PDF Compiler, you need to install and have the following requirements to run the application:
@@ -14,4 +14,4 @@ To run PDF Compiler, you need to follow the steps below:
 3. Double-click the PDF Compiler.jar file to run the application (if you have already installed Java JRE 8 prior).
 4. And PDF Compiler is running!
 
-The next following pages are more detailed instructions and features of PDF Compiler and its source code.
+The source code is in the [PDF-Compiler repository](https://github.com/moralesresearch/PDF-Compiler).

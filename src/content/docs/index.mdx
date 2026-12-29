@@ -3,14 +3,25 @@ title: Morales Research Docs
 description: Documentation for Morales Research software.
 template: splash
 hero:
-  tagline: Guides for OpenSun OS, Ferret ML and PDF Compiler.
-  actions:
-    - text: OpenSun OS
-      link: opensun/
-      icon: right-arrow
-      variant: primary
-    - text: All projects
-      link: welcome/gettingstarted/
-      icon: right-arrow
-      variant: minimal
+  tagline: Guides for the software we make.
 ---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+	<LinkCard
+		title="OpenSun OS"
+		description="An Arch Linux based desktop system with a GNOME 2 style desktop and ZFS rollback."
+		href="opensun/"
+	/>
+	<LinkCard
+		title="Ferret ML"
+		description="Set up and run Apple's Ferret multimodal model."
+		href="ferret/ferretml-gs/"
+	/>
+	<LinkCard
+		title="PDF Compiler"
+		description="Merge several PDF files into one."
+		href="pdfcompiler/pdfcompiler-gs/"
+	/>
+</CardGrid>

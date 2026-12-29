@@ -1,6 +1,6 @@
 ---
 title: The desktop
-description: The OpenSun desktop, its applications, and how to move from MATE.
+description: The OpenSun desktop, its applications, help, disks and known limits.
 sidebar:
   order: 4
 ---
@@ -27,52 +27,53 @@ beside GNOME or GNOME Flashback.
 | Calculator | gcalctool |
 | Processes and resources | System Monitor |
 | Screenshots, dictionary, disk usage, file search, logs | GNOME Utilities |
-| Disks | Disks, styled to match |
+| Disks | Disk Utility (Disks on systems installed with 0.3.0 or earlier) |
+| Help | OpenSun's help window |
 | Web | Firefox |
 
-Some parts of the original GNOME 2.32 are left out: the application manuals,
-Python plugins, the sound recorder, color management in the image viewer, and
-processor wake-up statistics in the power tools.
+Some parts of the original GNOME 2.32 are left out: Python plugins, the sound
+recorder, color management in the image viewer, and processor wake-up statistics
+in the power tools.
+
+## Help and About
+
+**Help > Contents** in an application, and **System > Help**, open the original
+GNOME 2 manuals in a help window written for OpenSun. The window's own menus are
+mostly in English, it cannot print, and its links work with the mouse only.
+Disk Utility has no manual yet, so its **Help** menu item does nothing.
+
+**System > About OpenSun** shows information about the desktop.
+
+## Disks
+
+ISOs after 0.3.0 install GNOME 2.32's Disk Utility. A system installed with 0.3.0
+or earlier has the newer GTK 3 Disks and keeps it when it updates.
+
+## GNOME 2.32 Disk Utility
+
+This program partitions, formats, encrypts, checks and benchmarks disks and
+shows their SMART data. It also manages RAID arrays, including adding disks to grow RAID 4, 5 and 6, and LVM
+volume groups.
+
+:::danger
+This version of Disk Utility has been tested on virtual disks only, not on real
+ones. Back up before you change a disk with it.
+:::
+
+Each package replaces the other, so you can switch either way. Answer `y` when
+`pacman` asks to remove the other one.
+
+```sh
+doas pacman -S gnome-disk-utility2   # GNOME 2.32 Disk Utility
+doas pacman -S gnome-disk-utility    # GTK 3 Disks
+```
 
 ## Moving from MATE
 
-Releases before 1.0 installed MATE. MATE is no longer supported. Updating does
-**not** change the desktop of a system that has it, so move it yourself.
-
-Home folders are left alone, but your MATE panel layout and settings do not
-carry over. Back up anything important first, and update the system.
-
-1. While the system is running normally, download OpenSun:
-
-   ```sh
-   doas pacman -Syu
-   doas /usr/lib/voltos/mate-to-opensun download
-   ```
-
-   If it says the command is not found, this update has not reached your system
-   yet. Stop here and try again later.
-
-2. Log out of MATE. Press **Ctrl+Alt+F3** for a text console and log in there.
-3. Stop the login screen and switch:
-
-   ```sh
-   doas systemctl stop lightdm
-   doas /usr/lib/voltos/mate-to-opensun switch
-   ```
-
-4. **Only if** it ends with `this installation now uses OpenSun`, restart:
-
-   ```sh
-   doas reboot
-   ```
-
-The switch installs OpenSun, checks it, makes it the login session and only then
-removes MATE. If it stops with an error, do not restart yet. Read
-`/var/log/mate-to-opensun.log` and run `switch` again. If it says OpenSun is not
-downloaded, run `download` again first.
-
-If GNOME 3 (`gnome-shell`) is installed, the script leaves your desktops as they
-are. Bring the login screen back with `doas systemctl start lightdm`.
+Older releases installed MATE, which is no longer supported. You do not have to
+move by hand: [updating the system](../updates/#from-voltos-to-opensun-os)
+replaces MATE with OpenSun at the next start. Home folders are left alone, but
+your MATE panel layout and settings do not carry over.
 
 ## Terminal programs
 

@@ -23,8 +23,10 @@ enrolled next to them, so other systems and graphics card firmware keep working.
 2. Start OpenSun OS and run:
 
    ```sh
-   doas voltos-secureboot enable
+   doas opensun-secureboot enable
    ```
+
+   On a system not updated since 0.3.0, the command is `voltos-secureboot`.
 
 3. Restart, turn Secure Boot on in the firmware, and start normally.
 
@@ -32,7 +34,7 @@ Updates to the kernel and ZFSBootMenu are signed again automatically. Check the
 state at any time with:
 
 ```sh
-doas voltos-secureboot status
+doas opensun-secureboot status
 ```
 
 If you later go back to a [snapshot](../updates/#undo-a-bad-update) from

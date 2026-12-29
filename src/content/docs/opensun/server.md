@@ -14,7 +14,7 @@ important work.
 The set follows the services of OS X Server 3.0.2, using current packages:
 
 ```sh
-doas pacman -Syu voltos-server
+doas pacman -Syu opensun-server
 ```
 
 Nothing is started for you. Enable only what you need.

@@ -17,7 +17,8 @@ another system on the same disk. Back up anything you need first.
   needs UEFI.
 - **Secure Boot off.** The install medium does not start with it on. You can
   turn it on again after installing. See [Secure Boot](../secure-boot/).
-- **An Internet connection**, only if you want the science or engineering tools.
+- **An Internet connection**, only if you want the science or engineering tools
+  (on 0.3.0, also for the update that brings OpenSun).
   They do not fit on the ISO and are downloaded during installation. The
   desktop is on the ISO, so you can install it offline.
 
@@ -44,8 +45,9 @@ The account you create is the administrator. It uses
 The root account is locked.
 
 :::note[Installing from 0.3.0]
-The Users screen of 0.3.0 also asks for a desktop. Choose **GNOME 2.32** to get
-OpenSun, and stay connected while it installs. The default there is MATE.
+The Users screen of 0.3.0 also asks for a desktop. Keep the default, MATE.
+After installing, [update the system](../updates/#from-voltos-to-opensun-os) and
+restart: that replaces MATE with OpenSun.
 :::
 
 ## Text installer
@@ -55,8 +57,11 @@ installer's menu entry choose **Install in Text Mode**, or run this in a
 terminal:
 
 ```sh
-doas voltos-install
+doas opensun-install
 ```
+
+On 0.3.0 the commands on this page are `voltos-install` and
+`voltos-finish-install`.
 
 It asks for the disk, computer name, user name and password, time zone,
 language, keyboard layout and optional tools, and shows a summary before it
@@ -64,13 +69,11 @@ changes anything.
 
 ## If a download failed
 
-The installation still finishes and tells you which tools are missing. On 0.3.0
-this also applies to the GNOME 2.32 desktop: until it is installed, you get
-MATE.
-Start the installed system, connect to the Internet and run:
+The installation still finishes and tells you which tools are missing. Start the
+installed system, connect to the Internet and run:
 
 ```sh
-doas voltos-finish-install
+doas opensun-finish-install
 ```
 
 The installation log is `/var/log/voltos-install.log`.

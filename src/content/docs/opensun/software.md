@@ -11,7 +11,7 @@ be chosen in the installer.
 ## Science tools
 
 ```sh
-doas pacman -Syu voltos-science
+doas pacman -Syu opensun-science
 ```
 
 GNU Octave, gnuplot, Python (NumPy, SciPy, Matplotlib, pandas, SymPy,
@@ -21,7 +21,7 @@ installer.
 ## Engineering tools
 
 ```sh
-doas pacman -Syu voltos-engineering
+doas pacman -Syu opensun-engineering
 ```
 
 LC-3 assembler and simulator, Icarus Verilog, Verilator, Yosys, GTKWave,
@@ -40,8 +40,8 @@ MATLAB is not free software and is not included. You need a MathWorks license
 Use **Install MATLAB** in the menu, or:
 
 ```sh
-doas voltos-matlab-install
-doas voltos-matlab-install --release R2026b --products "MATLAB Simulink"
+doas opensun-matlab-install
+doas opensun-matlab-install --release R2026b --products "MATLAB Simulink"
 ```
 
 It downloads MathWorks' package manager and installs into
@@ -58,7 +58,7 @@ AMD's license does not allow us to include or download Vivado for you.
 2. Use **Install Vivado** in the menu, or run this as yourself, without `doas`:
 
    ```sh
-   voltos-vivado-install ~/Downloads/FPGAs_AdaptiveSoCs_Unified_SDI_*_Lin64.bin
+   opensun-vivado-install ~/Downloads/FPGAs_AdaptiveSoCs_Unified_SDI_*_Lin64.bin
    ```
 
 3. Choose `/opt/Xilinx` as the installation folder. Leave **Install cable
@@ -71,7 +71,7 @@ AMD's license does not allow us to include or download Vivado for you.
 doas pacman -S openoffice
 ```
 
-It is too big for the ISO, so it installs from the `[voltos]` repository into
+It is too big for the ISO, so it installs from the `[opensun]` repository into
 `/opt/openoffice4`.
 
 ## Printing and Bluetooth

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 ```sh
-doas pacman -Syu voltos-applefs
+doas pacman -Syu opensun-applefs
 ```
 
 | File system | Reading | Writing |

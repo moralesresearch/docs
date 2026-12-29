@@ -37,11 +37,11 @@ It needs an AArch64 installed system on ZFS, a processor with pointer
 authentication, and 16 GB of RAM, about half of which is set aside for it.
 
 ```sh
-doas pacman -S voltos-xnulinux
-doas voltos-xnulinux check     # can this machine run it?
-doas voltos-xnulinux enable    # add a separate boot entry
-doas voltos-xnulinux next && doas reboot
+doas pacman -S opensun-xnulinux
+doas opensun-xnulinux check     # can this machine run it?
+doas opensun-xnulinux enable    # add a separate boot entry
+doas opensun-xnulinux next && doas reboot
 ```
 
-`doas voltos-xnulinux disable` removes it again. Details are in
+`doas opensun-xnulinux disable` removes it again. Details are in
 [docs/xnulinux.md](https://github.com/abdonmorales/voltOS/blob/main/docs/xnulinux.md).

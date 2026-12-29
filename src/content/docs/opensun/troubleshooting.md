@@ -9,12 +9,25 @@ sidebar:
 | --- | --- |
 | The install medium does not start, or shows a blue "MOK management" screen | Turn [Secure Boot](../secure-boot/) off |
 | Installer says it needs UEFI | Start the medium in UEFI mode, not BIOS or legacy mode |
-| The science or engineering tools (or, on 0.3.0, GNOME 2.32) are missing after installing | Connect and run `doas voltos-finish-install` |
+| The science or engineering tools are missing after installing | Connect and run `doas opensun-finish-install` (`voltos-finish-install` if not updated since 0.3.0) |
 | `breaks dependency 'linux-lts<...'` | [Hold the kernel back](../updates/#when-pacman-refuses-a-new-kernel) |
 | Text is very small on a high-resolution screen | [Raise the font resolution](../desktop/#known-limits) |
 | Disks cannot format NTFS | On an older installation, run `doas pacman -S ntfsprogs` |
-| Still on MATE after updating | [Move to OpenSun](../desktop/#moving-from-mate) |
+| Still on MATE after updating | Stay online for a while, then restart. [See how the switch works](../updates/#from-voltos-to-opensun-os) |
+| Panels are in disorder, or the clock moved | [Reset the panels](#reset-the-panels) |
+| The network icon does not show that there is no Internet | Expected: the [connectivity check is off](../privacy/) |
 | An update broke something | [Start from a snapshot](../updates/#undo-a-bad-update) |
+
+## Reset the panels
+
+An update keeps the panels in order when the screen size changes, but a layout
+that was already scrambled stays saved. Run this once, as yourself (no `doas`).
+It puts the panels back to their defaults and removes anything you added to
+them:
+
+```sh
+pkill -STOP gnome-panel; gconftool-2 --recursive-unset /apps/panel; pkill -KILL gnome-panel
+```
 
 ## Known limits
 

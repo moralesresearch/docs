@@ -23,9 +23,43 @@ doas pacman -Syu
 ```
 
 This updates both Arch Linux packages (Arch Linux ARM on ARM) and OpenSun OS's
-own packages, which come from the signed `[voltos]` repository. Restart after a
+own packages, which come from the signed `[opensun]` repository. Restart after a
 kernel or ZFS update. You do not need to reinstall between releases if you are
 on 0.2.0 or later. Reinstall a 0.1 system.
+
+## From VoltOS to OpenSun OS
+
+OpenSun OS was called voltOS. An installed voltOS system becomes OpenSun OS with
+a normal update; you do not need to reinstall. Back up anything important first.
+
+1. Update, and stay connected to the Internet:
+
+   ```sh
+   doas pacman -Syu
+   ```
+
+2. A one-time converter, `opensun-convert`, then works in the background. It
+   renames the `[voltos]` repository and the firmware's boot entry, removes the
+   old package names and, on a MATE system, downloads OpenSun. Give it time to
+   finish. This shows what it has done:
+
+   ```sh
+   journalctl -u opensun-convert -u opensun-convert-boot
+   ```
+
+3. Restart. Before the login screen, it replaces MATE with OpenSun. **That start
+   takes longer. Do not switch the computer off.** The converter then removes
+   itself.
+
+If the download or the switch does not finish, it tries again at a later update
+or start. The desktop switch is logged in `/var/log/mate-to-opensun.log`. A
+system with GNOME 3 (`gnome-shell`) installed keeps its desktops.
+
+The `voltos-*` packages are now `opensun-*`. Commands such as
+`voltos-secureboot` still work, and also answer to `opensun-*` names. These
+keep the old name: the boot environment (`zroot/ROOT/voltos`), the host name,
+the signing key and the log files. A `[voltos]` repository that points at a
+server of your own is left as it is.
 
 ## When pacman refuses a new kernel
 

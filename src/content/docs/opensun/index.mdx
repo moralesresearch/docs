@@ -6,6 +6,13 @@ sidebar:
   order: 1
 ---
 
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<div class="opensun-banner not-content">
+  <img src="../opensun-logo.svg" alt="" />
+  <p>A desktop with the classic Sun look, on Arch Linux, with a ZFS root you can roll back.</p>
+</div>
+
 OpenSun OS is a desktop operating system based on Arch Linux. It was called
 voltOS until December 2026. It has:
 
@@ -36,10 +43,12 @@ Not done yet: the `voltos-*` packages and commands are to be renamed to
 
 ## Where to start
 
-1. [Download and check the ISO](download/)
-2. [Install it](install/)
-3. [Learn the desktop](desktop/)
-4. [Keep it updated, and roll back if needed](updates/)
+<CardGrid>
+  <LinkCard title="1. Download" description="Get the ISO and check its signature." href="download/" />
+  <LinkCard title="2. Install" description="Boot the medium and install to a disk." href="install/" />
+  <LinkCard title="3. The desktop" description="What is in OpenSun, and moving off MATE." href="desktop/" />
+  <LinkCard title="4. Updates" description="Stay current and roll back if needed." href="updates/" />
+</CardGrid>
 
 The source code and the issue tracker are at
 [github.com/abdonmorales/voltOS](https://github.com/abdonmorales/voltOS).

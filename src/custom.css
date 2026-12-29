@@ -1,0 +1,61 @@
+/* Site styling on top of Starlight's theme. */
+:root {
+	--sl-content-width: 48rem;
+	--card-bg: var(--sl-color-gray-6);
+	--card-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.6);
+}
+:root[data-theme='light'] {
+	--card-bg: #fff;
+	--card-shadow: 0 10px 30px -18px rgb(15 35 60 / 0.35);
+}
+
+h1, h2, h3, .site-title { letter-spacing: -0.018em; }
+.site-title { color: var(--sl-color-white); }
+.sl-markdown-content h2 { margin-top: 2.5rem; }
+
+/* Sidebar and page chrome */
+.sidebar-content summary .group-label { font-size: var(--sl-text-sm); text-transform: uppercase; letter-spacing: 0.06em; }
+.sidebar-content a { border-radius: 0.5rem; }
+
+/* Tables, code, asides, pictures */
+.sl-markdown-content table { display: table; width: 100%; }
+.sl-markdown-content th { background: var(--sl-color-gray-6); }
+.sl-markdown-content .expressive-code pre,
+.sl-markdown-content .expressive-code .frame { border-radius: 0.6rem; }
+.starlight-aside { border-radius: 0 0.6rem 0.6rem 0; }
+.sl-markdown-content img { border-radius: 0.6rem; }
+@media (max-width: 40rem) {
+	.sl-markdown-content table { display: block; }
+}
+
+/* Home page */
+[data-has-hero] .page {
+	background:
+		radial-gradient(60rem 28rem at 50% -8rem, rgb(63 122 176 / 0.28), transparent 70%);
+}
+[data-has-hero] .hero { padding-block: clamp(2.5rem, 7vw, 5rem) 2rem; grid-template-columns: 1fr; }
+[data-has-hero] .hero .stack,
+[data-has-hero] .hero .copy { align-items: center; text-align: center; margin-inline: auto; }
+[data-has-hero] .hero h1 { font-size: clamp(2.5rem, 6vw, 3.75rem); font-weight: 750; }
+[data-has-hero] { --sl-content-width: 66rem; }
+
+/* OpenSun OS banner on its overview page */
+.opensun-banner {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	padding: 1.5rem;
+	border-radius: 1rem;
+	background: linear-gradient(160deg, #547499, #2b4866);
+	color: #fff;
+}
+.opensun-banner img { width: 5rem; height: 5rem; border-radius: 0; flex: none; }
+.opensun-banner p { margin: 0; color: #fff; font-size: var(--sl-text-lg); line-height: 1.5; }
+@media (max-width: 30rem) {
+	.opensun-banner { flex-direction: column; text-align: center; }
+}
+
+/* Keep the site name whole next to the search and menu buttons on phones. */
+@media (max-width: 30rem) {
+	.site-title { font-size: var(--sl-text-base); }
+}

@@ -3,25 +3,10 @@ title: Morales Research Docs
 description: Documentation for Morales Research software.
 template: splash
 hero:
-  tagline: Guides for the software we make.
+  title: Documentation
+  tagline: Guides for the software from Morales Research. Pick a project to get started.
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Projects from '../../components/Projects.astro';
 
-<CardGrid>
-	<LinkCard
-		title="OpenSun OS"
-		description="An Arch Linux based desktop system with a GNOME 2 style desktop and ZFS rollback."
-		href="opensun/"
-	/>
-	<LinkCard
-		title="Ferret ML"
-		description="Set up and run Apple's Ferret multimodal model."
-		href="ferret/ferretml-gs/"
-	/>
-	<LinkCard
-		title="PDF Compiler"
-		description="Merge several PDF files into one."
-		href="pdfcompiler/pdfcompiler-gs/"
-	/>
-</CardGrid>
+<Projects />

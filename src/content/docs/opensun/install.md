@@ -17,9 +17,9 @@ another system on the same disk. Back up anything you need first.
   needs UEFI.
 - **Secure Boot off.** The install medium does not start with it on. You can
   turn it on again after installing. See [Secure Boot](../secure-boot/).
-- **An Internet connection**, if you want the OpenSun desktop or the science or
-  engineering tools. They do not fit on the ISO and are downloaded during
-  installation. Without a connection you get MATE and nothing else.
+- **An Internet connection**, only if you want the science or engineering tools.
+  They do not fit on the ISO and are downloaded during installation. The
+  desktop is on the ISO, so you can install it offline.
 
 ## Start the live desktop
 
@@ -35,7 +35,7 @@ screens:
 2. Disk
 3. Time zone
 4. Locale
-5. Users: your account, the desktop, and the optional tool sets
+5. Users: your account and the optional tool sets
 6. Installation
 7. Finish
 
@@ -43,11 +43,10 @@ The account you create is the administrator. It uses
 [`doas`](../updates/#administrator-commands) to run commands as root.
 The root account is locked.
 
-### Choosing the desktop
-
-MATE is the default in the current code. The other choice is **OpenSun (based
-on GNOME 2.32)**, which 0.3.0 calls **GNOME 2.32**. See
-[The desktop](../desktop/).
+:::note[Installing from 0.3.0]
+The Users screen of 0.3.0 also asks for a desktop. Choose **GNOME 2.32** to get
+OpenSun, and stay connected while it installs. The default there is MATE.
+:::
 
 ## Text installer
 
@@ -60,12 +59,14 @@ doas voltos-install
 ```
 
 It asks for the disk, computer name, user name and password, time zone,
-language, keyboard layout, desktop and optional tools, and shows a summary
-before it changes anything.
+language, keyboard layout and optional tools, and shows a summary before it
+changes anything.
 
 ## If a download failed
 
-The installation still finishes, with MATE, and tells you what is missing.
+The installation still finishes and tells you which tools are missing. On 0.3.0
+this also applies to the GNOME 2.32 desktop: until it is installed, you get
+MATE.
 Start the installed system, connect to the Internet and run:
 
 ```sh

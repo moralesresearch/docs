@@ -1,5 +1,5 @@
 ---
-title: Getting Started
+title: Getting started with Ferret ML
 description: A guide to getting started with Apple's FerretML.
 ---
 <!-- # Project Name
@@ -15,10 +15,9 @@ Brief description of the project.
 [Haoxuan You*](https://hxyou.github.io/), [Haotian Zhang*](https://haotian-zhang.github.io/), [Zhe Gan](https://zhegan27.github.io/), [Xianzhi Du](https://scholar.google.com/citations?user=l1hP40AAAAAJ&hl=en), [Bowen Zhang](https://zbwglory.github.io/), [Zirui Wang](https://www.cs.cmu.edu/~ziruiw/), [Liangliang Cao](http://llcao.net/), [Shih-Fu Chang](https://www.ee.columbia.edu/~sfchang/), [Yinfei Yang](https://sites.google.com/site/yinfeiyang/) 
 [*: equal contribution]
 
-<p align="center">
-    <img src="../../../assets/ferret_fig_diagram_v2.png" width="100%"></a> <br>
-    Diagram of Ferret Model.
-</p>
+![Diagram of the Ferret model](../../../assets/ferret_fig_diagram_v2.png)
+
+*Diagram of Ferret Model.*
 
 Key Contributions:
 * Ferret Model - **Hybrid Region Representation + Spatial-aware Visual Sampler** enable fine-grained and open-vocabulary referring and grounding in MLLM.
@@ -28,7 +27,7 @@ Key Contributions:
 
 ## Release
 - [12/14] 🔥 We released the [checkpoints(7B, 13B)](#checkpoints).
-- [10/30] 🔥 We released the code of **FERRET** model and [Ferret-Bench](ferret/eval/ferret_gpt4_data).
+- [10/30] 🔥 We released the code of **FERRET** model and [Ferret-Bench](https://github.com/apple/ml-ferret/tree/main/ferret/eval/ferret_gpt4_data).
 
 
 
@@ -49,7 +48,7 @@ cd ml-ferret
 ```
 
 2. Install Package
-```Shell
+```sh
 conda create -n ferret python=3.10 -y
 conda activate ferret
 pip install --upgrade pip  # enable PEP 660 support
@@ -86,16 +85,16 @@ Then download LLaVA's first-stage pre-trained projector weight ([7B](https://hug
 
 ### FERRET Training
 
-The scripts are provided ([7B](experiments/ferret_7b_train.sh), [13B](experiments/ferret_13b_train.sh)).
+The scripts are provided ([7B](https://github.com/apple/ml-ferret/blob/main/experiments/ferret_7b_train.sh), [13B](https://github.com/apple/ml-ferret/blob/main/experiments/ferret_13b_train.sh)).
 
 
 ## Evaluation
 
-Please see this [doc](EVAL.md) for the details.
+Please see this [doc](https://github.com/apple/ml-ferret/blob/main/EVAL.md) for the details.
 
 ## Checkpoints
 We extracted the `delta` between our pre-trained model and Vicuna. Please first download weights of Vicuna following the [previous instruction](#prepare-vicuna-checkpoint-and-llavas-projector). Then download our prepared offsets of weights: [7B](https://docs-assets.developer.apple.com/ml-research/models/ferret/ferret-7b/ferret-7b-delta.zip), [13B](https://docs-assets.developer.apple.com/ml-research/models/ferret/ferret-13b/ferret-13b-delta.zip) using `wget` or `curl`, and unzip the downloaded offsets. Lastly, apply the offset to the Vicuna's weight by running the following script:
-```Shell
+```sh
 # 7B
 python3 -m ferret.model.apply_delta \
     --base ./model/vicuna-7b-v1-3 \
@@ -117,12 +116,12 @@ Please refer to the next section about how to set up a local demo with pre-train
 To run our demo, you need to train FERRET and use the checkpoints locally. Gradio web UI is used. Please run the following commands one by one. 
 
 #### Launch a controller
-```Shell
+```sh
 python -m ferret.serve.controller --host 0.0.0.0 --port 10000
 ```
 
 #### Launch a gradio web server.
-```Shell
+```sh
 python -m ferret.serve.gradio_web_server --controller http://localhost:10000 --model-list-mode reload --add_region_feature
 ```
 
@@ -130,16 +129,15 @@ python -m ferret.serve.gradio_web_server --controller http://localhost:10000 --m
 
 This is the worker that load the ckpt and do the inference on the GPU.  Each worker is responsible for a single model specified in `--model-path`.
 
-```Shell
+```sh
 CUDA_VISIBLE_DEVICES=0 python -m ferret.serve.model_worker --host 0.0.0.0 --controller http://localhost:10000 --port 40000 --worker http://localhost:40000 --model-path ./checkpoints/FERRET-13B-v0 --add_region_feature
 ```
 Wait until the process finishes loading the model and you see "Uvicorn running on ...".  Now, refresh your Gradio web UI, and you will see the model you just launched in the model list.
 
 
-<p align="center">
-    <img src="../../../ferret_demo.webp" width="105%"></a> <br>
-    Example of Ferret Interactive Demo.
-</p>
+![Example of the Ferret interactive demo](../../../assets/ferret_demo.webp)
+
+*Example of Ferret Interactive Demo.*
 
 
 ## Citation

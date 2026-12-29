@@ -1,20 +1,18 @@
 ---
 title: The desktop
-description: MATE, the OpenSun desktop, the applications in each and how to switch.
+description: The OpenSun desktop, its applications, and how to move from MATE.
 sidebar:
   order: 4
 ---
 
-## The two desktops
+## OpenSun
 
-**MATE** is what the current code installs by default. MATE is the continuation
-of GNOME 2, styled with the Nimbus theme.
+OpenSun is our own build of the GNOME 2.32 desktop on GTK 2, with the Nimbus
+theme. It is not an official GNOME release. It is the desktop on the ISO and the
+one the installer sets up.
 
-**OpenSun** is our own build of the GNOME 2.32 desktop on GTK 2. It is not an
-official GNOME release. It is planned to replace MATE in 1.0.
-
-**GNOME Flashback (Metacity)** is a fallback session with MATE installs. Pick a
-session from the menu on the login screen.
+Its packages use the same names as parts of GNOME 3, so it cannot be installed
+beside GNOME or GNOME Flashback.
 
 ## Applications in OpenSun
 
@@ -36,30 +34,45 @@ Some parts of the original GNOME 2.32 are left out: the application manuals,
 Python plugins, the sound recorder, color management in the image viewer, and
 processor wake-up statistics in the power tools.
 
-## Add OpenSun to an installed system
+## Moving from MATE
 
-```sh
-doas pacman -Syu voltos-gnome2
-```
+Releases before 1.0 installed MATE. MATE is no longer supported. Updating does
+**not** change the desktop of a system that has it, so move it yourself.
 
-OpenSun and GNOME Flashback cannot both be installed, because they use the same
-window manager and panel names. Answer **yes** when pacman asks to remove the
-packages OpenSun replaces. Then log out and choose **OpenSun** on the login
-screen.
+Home folders are left alone, but your MATE panel layout and settings do not
+carry over. Back up anything important first, and update the system.
 
-To go back:
+1. While the system is running normally, download OpenSun:
 
-```sh
-doas pacman -S gnome-flashback metacity
-```
+   ```sh
+   doas pacman -Syu
+   doas /usr/lib/voltos/mate-to-opensun download
+   ```
 
-pacman offers to remove OpenSun's packages. If OpenSun was chosen during
-installation, also remove the setting that makes it the default session, then
-pick MATE on the login screen:
+   If it says the command is not found, this update has not reached your system
+   yet. Stop here and try again later.
 
-```sh
-doas rm -f /etc/lightdm/lightdm.conf.d/60-voltos-desktop.conf
-```
+2. Log out of MATE. Press **Ctrl+Alt+F3** for a text console and log in there.
+3. Stop the login screen and switch:
+
+   ```sh
+   doas systemctl stop lightdm
+   doas /usr/lib/voltos/mate-to-opensun switch
+   ```
+
+4. **Only if** it ends with `this installation now uses OpenSun`, restart:
+
+   ```sh
+   doas reboot
+   ```
+
+The switch installs OpenSun, checks it, makes it the login session and only then
+removes MATE. If it stops with an error, do not restart yet. Read
+`/var/log/mate-to-opensun.log` and run `switch` again. If it says OpenSun is not
+downloaded, run `download` again first.
+
+If GNOME 3 (`gnome-shell`) is installed, the script leaves your desktops as they
+are. Bring the login screen back with `doas systemctl start lightdm`.
 
 ## Terminal programs
 
@@ -72,3 +85,11 @@ as text, and 24-bit color shows as the nearest of 256 colors.
 The desktop plays a short chime when your session starts. It is part of OpenSun
 OS and there is no setting to change it or turn it off. Your volume and mute
 settings still control how loud it is.
+
+## Known limits
+
+- High-resolution screens are not scaled automatically. Make text larger in
+  **System > Preferences > Appearance > Fonts > Details** (Resolution).
+- The Mouse preferences have no tap-to-click setting for touchpads.
+- There is no menu editor.
+- There is no window for changing your password. Run `passwd` in a terminal.

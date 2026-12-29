@@ -17,7 +17,8 @@ another system on the same disk. Back up anything you need first.
   needs UEFI.
 - **Secure Boot off.** The install medium does not start with it on. You can
   turn it on again after installing. See [Secure Boot](../secure-boot/).
-- **An Internet connection**, only if you want the science or engineering tools.
+- **An Internet connection**, only if you want the science or engineering tools
+  (on 0.3.0, also for the update that brings OpenSun).
   They do not fit on the ISO and are downloaded during installation. The
   desktop is on the ISO, so you can install it offline.
 

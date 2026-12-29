@@ -27,7 +27,7 @@ beside GNOME or GNOME Flashback.
 | Calculator | gcalctool |
 | Processes and resources | System Monitor |
 | Screenshots, dictionary, disk usage, file search, logs | GNOME Utilities |
-| Disks | Disk Utility |
+| Disks | Disk Utility (Disks on systems installed with 0.3.0 or earlier) |
 | Help | OpenSun's help window |
 | Web | Firefox |
 
@@ -46,7 +46,12 @@ Disk Utility has no manual yet, so its **Help** menu item does nothing.
 
 ## Disks
 
-New installations use GNOME 2.32's Disk Utility. It partitions, formats,
+ISOs after 0.3.0 install GNOME 2.32's Disk Utility. A system installed with 0.3.0
+or earlier has the newer GTK 3 Disks and keeps it when it updates.
+
+## GNOME 2.32 Disk Utility
+
+It partitions, formats,
 encrypts, checks and benchmarks disks and shows their SMART data. It also
 manages RAID arrays, including adding disks to grow RAID 4, 5 and 6, and LVM
 volume groups.
@@ -56,8 +61,8 @@ This version of Disk Utility has been tested on virtual disks only, not on real
 ones. Back up before you change a disk with it.
 :::
 
-A system that already has the newer GTK 3 Disks keeps it. Each package replaces
-the other, so you can switch either way:
+Each package replaces the other, so you can switch either way. Answer `y` when
+`pacman` asks to remove the other one.
 
 ```sh
 doas pacman -S gnome-disk-utility2   # GNOME 2.32 Disk Utility

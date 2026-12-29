@@ -11,8 +11,10 @@ send by itself. An existing installation gets these settings when it updates.
 - **Firefox:** telemetry, studies, settings changed remotely by Mozilla,
   sponsored shortcuts and stories, the address-bar suggestions that go to
   Mozilla, and the crash reporter are off. Firefox says it is "managed by your
-  organization" because of this. To change the settings, edit
-  `/etc/firefox/policies/policies.json`; updates keep your version.
+  organization" because of this. To change these settings, edit
+  `/etc/firefox/policies/policies.json`; updates keep your version. The crash
+  reporter is set separately: to turn it back on, add
+  `unset MOZ_CRASHREPORTER_NO_REPORT` to `~/.profile`.
 - **NetworkManager:** the connectivity check, which asked `ping.archlinux.org`
   for a page every few minutes, is off. To turn it on, put these lines in
   `/etc/NetworkManager/conf.d/connectivity.conf`:
@@ -21,6 +23,8 @@ send by itself. An existing installation gets these settings when it updates.
   [connectivity]
   enabled=true
   ```
+
+  Then run `doas systemctl reload NetworkManager`.
 
 ## What still uses the network
 

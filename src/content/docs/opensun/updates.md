@@ -27,7 +27,7 @@ own packages, which come from the signed `[opensun]` repository. Restart after a
 kernel or ZFS update. You do not need to reinstall between releases if you are
 on 0.2.0 or later. Reinstall a 0.1 system.
 
-## From VoltOS to OpenSun OS
+## From voltOS to OpenSun OS
 
 OpenSun OS was called voltOS. An installed voltOS system becomes OpenSun OS with
 a normal update; you do not need to reinstall. Back up anything important first.
@@ -40,8 +40,10 @@ a normal update; you do not need to reinstall. Back up anything important first.
 
 2. A one-time converter, `opensun-convert`, then works in the background. It
    renames the `[voltos]` repository and the firmware's boot entry, removes the
-   old package names and, on a MATE system, downloads OpenSun. Give it time to
-   finish. This shows what it has done:
+   old package names and, on a MATE system, downloads OpenSun. Wait for that
+   download: the log then says `mate-to-opensun: OpenSun is downloaded`. If
+   `pacman` says it cannot lock the database meanwhile, the converter is still
+   using it. This shows what it has done:
 
    ```sh
    journalctl -u opensun-convert -u opensun-convert-boot
@@ -50,6 +52,10 @@ a normal update; you do not need to reinstall. Back up anything important first.
 3. Restart. Before the login screen, it replaces MATE with OpenSun. **That start
    takes longer. Do not switch the computer off.** The converter then removes
    itself.
+
+GNOME Flashback is removed along with MATE. GNOME 3 programs that OpenSun has
+its own version of, such as Evince, gedit, Eye of GNOME, File Roller and
+Nautilus, are replaced by those versions.
 
 If the download or the switch does not finish, it tries again at a later update
 or start. The desktop switch is logged in `/var/log/mate-to-opensun.log`. A

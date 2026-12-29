@@ -51,9 +51,8 @@ or earlier has the newer GTK 3 Disks and keeps it when it updates.
 
 ## GNOME 2.32 Disk Utility
 
-It partitions, formats,
-encrypts, checks and benchmarks disks and shows their SMART data. It also
-manages RAID arrays, including adding disks to grow RAID 4, 5 and 6, and LVM
+This program partitions, formats, encrypts, checks and benchmarks disks and
+shows their SMART data. It also manages RAID arrays, including adding disks to grow RAID 4, 5 and 6, and LVM
 volume groups.
 
 :::danger

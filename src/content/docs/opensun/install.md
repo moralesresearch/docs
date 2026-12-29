@@ -64,7 +64,9 @@ changes anything.
 
 ## If a download failed
 
-The installation still finishes and tells you which tools are missing.
+The installation still finishes and tells you which tools are missing. On 0.3.0
+this also applies to the GNOME 2.32 desktop: until it is installed, you get
+MATE.
 Start the installed system, connect to the Internet and run:
 
 ```sh

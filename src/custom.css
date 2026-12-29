@@ -59,3 +59,6 @@ h1, h2, h3, .site-title { letter-spacing: -0.018em; }
 @media (max-width: 30rem) {
 	.site-title { font-size: var(--sl-text-base); }
 }
+
+.sl-markdown-content th:first-child,
+.sl-markdown-content td:first-child { padding-inline-start: 0.75rem; }

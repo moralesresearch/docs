@@ -1,6 +1,6 @@
 ---
 title: The desktop
-description: MATE, the OpenSun desktop, the applications in each and how to switch.
+description: The OpenSun desktop, its applications, and how to move from MATE.
 sidebar:
   order: 4
 ---
@@ -49,18 +49,30 @@ carry over. Back up anything important first, and update the system.
    doas /usr/lib/voltos/mate-to-opensun download
    ```
 
+   If it says the command is not found, this update has not reached your system
+   yet. Stop here and try again later.
+
 2. Log out of MATE. Press **Ctrl+Alt+F3** for a text console and log in there.
-3. Stop the login screen, switch, and restart:
+3. Stop the login screen and switch:
 
    ```sh
    doas systemctl stop lightdm
    doas /usr/lib/voltos/mate-to-opensun switch
+   ```
+
+4. **Only if** it ends with `this installation now uses OpenSun`, restart:
+
+   ```sh
    doas reboot
    ```
 
 The switch installs OpenSun, checks it, makes it the login session and only then
-removes MATE. If it stops with an error, read `/var/log/mate-to-opensun.log`.
-If GNOME 3 (`gnome-shell`) is installed, it leaves your desktops as they are.
+removes MATE. If it stops with an error, do not restart yet. Read
+`/var/log/mate-to-opensun.log` and run `switch` again. If it says OpenSun is not
+downloaded, run `download` again first.
+
+If GNOME 3 (`gnome-shell`) is installed, the script leaves your desktops as they
+are. Bring the login screen back with `doas systemctl start lightdm`.
 
 ## Terminal programs
 

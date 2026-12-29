@@ -9,7 +9,7 @@ sidebar:
 | --- | --- |
 | The install medium does not start, or shows a blue "MOK management" screen | Turn [Secure Boot](../secure-boot/) off |
 | Installer says it needs UEFI | Start the medium in UEFI mode, not BIOS or legacy mode |
-| The science or engineering tools are missing after installing | Connect and run `doas voltos-finish-install` |
+| The science or engineering tools (or, on 0.3.0, GNOME 2.32) are missing after installing | Connect and run `doas voltos-finish-install` |
 | `breaks dependency 'linux-lts<...'` | [Hold the kernel back](../updates/#when-pacman-refuses-a-new-kernel) |
 | Text is very small on a high-resolution screen | [Raise the font resolution](../desktop/#known-limits) |
 | Disks cannot format NTFS | On an older installation, run `doas pacman -S ntfsprogs` |

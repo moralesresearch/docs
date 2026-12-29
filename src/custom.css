@@ -49,7 +49,7 @@ h1, h2, h3, .site-title { letter-spacing: -0.018em; }
 	background: linear-gradient(160deg, #547499, #2b4866);
 	color: #fff;
 }
-.opensun-banner img { width: 5rem; height: 5rem; border-radius: 0; flex: none; }
+.opensun-banner img { width: 6rem; height: 6rem; border-radius: 0; flex: none; }
 .opensun-banner p { margin: 0; color: #fff; font-size: var(--sl-text-lg); line-height: 1.5; }
 @media (max-width: 30rem) {
 	.opensun-banner { flex-direction: column; text-align: center; }

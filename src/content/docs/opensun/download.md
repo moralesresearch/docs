@@ -8,7 +8,9 @@ sidebar:
 ## Get the files
 
 Go to the [releases page](https://github.com/abdonmorales/voltOS/releases) and
-pick the newest version release (a tag starting with `v`). The releases named
+pick the newest version release (a tag starting with `v`). That is now
+[1.0 Beta](https://github.com/abdonmorales/voltOS/releases/tag/v1.0.0-beta1),
+marked as a pre-release. The releases named
 `repo-x86_64` and `repo-aarch64` hold update packages, not installers.
 
 | For | ISO name |
@@ -16,8 +18,7 @@ pick the newest version release (a tag starting with `v`). The releases named
 | PCs with Intel or AMD processors | `...-x86_64.iso` |
 | 64-bit ARM machines with UEFI | `...-aarch64.iso` |
 
-ISOs are named `voltos-<date>-<arch>.iso` up to 0.3.0, and
-`opensun-os-<date>-<arch>.iso` after that.
+ISOs are named `opensun-os-<date>-<arch>.iso`.
 
 Also download:
 
@@ -67,11 +68,11 @@ Any image writer works. On Linux or macOS you can also use `dd`.
 
 ```sh
 # Linux: replace /dev/sdX with your USB stick
-sudo dd if=voltos-<date>-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sudo dd if=opensun-os-<date>-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync
 
 # macOS: replace N with your USB stick's disk number
 diskutil unmountDisk /dev/diskN
-sudo dd if=voltos-<date>-x86_64.iso of=/dev/rdiskN bs=4m
+sudo dd if=opensun-os-<date>-x86_64.iso of=/dev/rdiskN bs=4m
 ```
 
 ## Try it in a virtual machine

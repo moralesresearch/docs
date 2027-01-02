@@ -8,6 +8,8 @@ sidebar:
 | Problem | What to do |
 | --- | --- |
 | The install medium does not start, or shows a blue "MOK management" screen | Turn [Secure Boot](../secure-boot/) off |
+| The 1.0 Beta installer fails while setting up the disk | Unmount every part of that disk in the file manager, then install again. The failed attempt may already have erased the disk |
+| `pacman` says it is "unable to lock database" after moving from voltOS | Wait for the [converter](../updates/#from-voltos-to-opensun-os) to finish. If no `pacman` is running, run `doas rm /var/lib/pacman/db.lck` |
 | Installer says it needs UEFI | Start the medium in UEFI mode, not BIOS or legacy mode |
 | The science or engineering tools are missing after installing | Connect and run `doas opensun-finish-install` (`voltos-finish-install` if not updated since 0.3.0) |
 | `breaks dependency 'linux-lts<...'` | [Hold the kernel back](../updates/#when-pacman-refuses-a-new-kernel) |

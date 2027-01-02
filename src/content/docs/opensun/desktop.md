@@ -28,6 +28,7 @@ beside GNOME or GNOME Flashback.
 | Processes and resources | System Monitor |
 | Screenshots, dictionary, disk usage, file search, logs | GNOME Utilities |
 | Disks | Disk Utility (Disks on systems installed with 0.3.0 or earlier) |
+| Your picture and password | About Me |
 | Help | OpenSun's help window |
 | Web | Firefox |
 
@@ -44,9 +45,16 @@ Disk Utility has no manual yet, so its **Help** menu item does nothing.
 
 **System > About OpenSun** shows information about the desktop.
 
+## Your picture and password
+
+Open **System > Preferences > About Me** to change your picture and password.
+The picture shows on the login screen, and a new password also becomes the login
+keyring's. About Me was added after the 1.0 Beta ISO was built, so
+[update the system](../updates/#update) to get it.
+
 ## Disks
 
-ISOs after 0.3.0 install GNOME 2.32's Disk Utility. A system installed with 0.3.0
+The 1.0 Beta installs GNOME 2.32's Disk Utility. A system installed with 0.3.0
 or earlier has the newer GTK 3 Disks and keeps it when it updates.
 
 ## GNOME 2.32 Disk Utility
@@ -93,4 +101,3 @@ settings still control how loud it is.
   **System > Preferences > Appearance > Fonts > Details** (Resolution).
 - The Mouse preferences have no tap-to-click setting for touchpads.
 - There is no menu editor.
-- There is no window for changing your password. Run `passwd` in a terminal.

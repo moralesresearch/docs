@@ -17,8 +17,7 @@ another system on the same disk. Back up anything you need first.
   needs UEFI.
 - **Secure Boot off.** The install medium does not start with it on. You can
   turn it on again after installing. See [Secure Boot](../secure-boot/).
-- **An Internet connection**, only if you want the science or engineering tools
-  (on 0.3.0, also for the update that brings OpenSun).
+- **An Internet connection**, only if you want the science or engineering tools.
   They do not fit on the ISO and are downloaded during installation. The
   desktop is on the ISO, so you can install it offline.
 
@@ -29,7 +28,7 @@ so you can check that your screen, network and sound work.
 
 ## Graphical installer
 
-Open **Install OpenSun OS** (**Install VoltOS** on 0.3.0). It goes through these
+Open **Install OpenSun OS**. It goes through these
 screens:
 
 1. Welcome
@@ -44,12 +43,6 @@ The account you create is the administrator. It uses
 [`doas`](../updates/#administrator-commands) to run commands as root.
 The root account is locked.
 
-:::note[Installing from 0.3.0]
-The Users screen of 0.3.0 also asks for a desktop. Keep the default, MATE.
-After installing, [update the system](../updates/#from-voltos-to-opensun-os) and
-restart: that replaces MATE with OpenSun.
-:::
-
 ## Text installer
 
 Use it if the graphical installer does not work on your machine. In the
@@ -59,13 +52,6 @@ terminal:
 ```sh
 doas opensun-install
 ```
-
-On 0.3.0 the commands on this page are `voltos-install` and
-`voltos-finish-install`.
-
-It asks for the disk, computer name, user name and password, time zone,
-language, keyboard layout and optional tools, and shows a summary before it
-changes anything.
 
 ## If a download failed
 
@@ -77,6 +63,11 @@ doas opensun-finish-install
 ```
 
 The installation log is `/var/log/voltos-install.log`.
+
+## After installing
+
+[Update the system](../updates/#update) with `doas pacman -Syu`. This brings the
+fixes and additions made since the ISO was built.
 
 ## What gets created
 

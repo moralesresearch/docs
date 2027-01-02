@@ -28,6 +28,9 @@ so you can check that your screen, network and sound work.
 
 ## Graphical installer
 
+On the 1.0 Beta, first unmount any part of the target disk that the file manager
+has open. Otherwise the installation can fail after the disk has been erased.
+
 Open **Install OpenSun OS**. It goes through these
 screens:
 
@@ -52,6 +55,10 @@ terminal:
 ```sh
 doas opensun-install
 ```
+
+It asks for the disk, computer name, user name and password, time zone,
+language, keyboard layout and optional tools, and shows a summary before it
+changes anything.
 
 ## If a download failed
 
